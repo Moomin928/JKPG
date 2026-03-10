@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Jönköping Stores</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="logo-area">
+        <a href="index.html">
+          <h1 class="site-title">Jönköping <span>Stores</span></h1>
+          <p class="site-text">Management Console</p>
+        </a>
+      </div>
+
+      <div class="top-right">
+        <span id="authText">Not logged in</span>
+        <button id="loginBtn" type="button">Sign In</button>
+        <button id="logoutBtn" type="button" class="hidden">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+
+    <aside class="left-box">
+      <div class="search-box">
+        <h2>Global Search</h2>
+
+        <div class="filter-group">
+          <label for="searchInput">Store Name</label>
+          <input type="text" id="searchInput" placeholder="Search entries...">
+        </div>
+
+        <div class="filter-group">
+          <label for="categoryFilter">District</label>
+          <select id="categoryFilter">
+            <option value="all">All Districts</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="sortSelect">Sort Order</label>
+          <select id="sortSelect">
+            <option value="name-a">Name A-Z</option>
+            <option value="name-z">Name Z-A</option>
+          </select>
+        </div>
+
+        <button id="resetFilterBtn" type="button">Reset View</button>
+      </div>
+    </aside>
+
+    <section class="middle-box">
+      <div class="list-top">
+        <div>
+          <h2>Directory Entries</h2>
+          <p>Manage existing store records and visibility.</p>
+        </div>
+        <div class="result-text">
+          <span id="storeCount">0</span> records
+        </div>
+      </div>
+
+      <div id="storeList" class="store-list"></div>
+    </section>
+
+    <aside class="right-box">
+
+      <div class="form-box">
+        <h2>Record Editor</h2>
+
+        <form id="editForm">
+          <input type="hidden" id="editId">
+
+          <label for="editName">Store Name</label>
+          <input type="text" id="editName" placeholder="e.g. Vätterstrand Café">
+
+          <label for="editDistrict">District</label>
+          <input type="text" id="editDistrict" placeholder="e.g. Öster">
+
+          <label for="editUrl">Website URL</label>
+          <input type="text" id="editUrl" placeholder="www.example.com">
+
+          <div class="btn-row">
+            <button type="submit">Update Entry</button>
+            <button id="clearEditBtn" type="button" class="delete-btn">Cancel</button>
+          </div>
+
+          <p id="editMessage" class="message-text"></p>
+        </form>
+      </div>
+
+      <div class="form-box">
+        <h2>New Entry</h2>
+
+        <form id="addForm">
+          <label for="addName">Store Name</label>
+          <input type="text" id="addName" required placeholder="Required">
+
+          <label for="addDistrict">District</label>
+          <input type="text" id="addDistrict" placeholder="Optional">
+
+          <label for="addUrl">Website URL</label>
+          <input type="text" id="addUrl" placeholder="Optional">
+
+          <button id="addBtn" type="submit">Publish Store</button>
+
+          <p id="addMessage" class="message-text"></p>
+        </form>
+      </div>
+
+    </aside>
+  </main>
+
+  <div id="loginModal" class="modal hidden">
+    <div class="modal-box">
+      <h2>Administrative Access</h2>
+
+      <label for="username">Username</label>
+      <input type="text" id="username">
+
+      <label for="password">Password</label>
+      <input type="password" id="password">
+
+      <div class="btn-row">
+        <button id="submitLogin" type="button">Authorize</button>
+        <button id="closeLogin" type="button" class="delete-btn">Dismiss</button>
+      </div>
+
+      <p id="loginMessage" class="message-text"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 JkpgCity &bull; Jönköping City Commerce</p>
+    </div>
+  </footer>
+
+  <script src="admin.js"></script>
+</body>
+</html>

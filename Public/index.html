@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jönköping Stores | Discover Local Commerce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="logo-area">
+        <h1 class="site-title">Jönköping <span>Stores</span></h1>
+        <p class="site-text">Discover local shops & cafés</p>
+      </div>
+
+      <nav class="nav">
+        <a href="#stores">Stores</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-text">
+      <h2>Jönköping Stores</h2>
+      <p>Explore the best independent shops, boutiques, and cafés in the city. Find your new favorite spot today.</p>
+    </div>
+  </section>
+
+  <main class="container main-content" id="stores">
+
+    <aside class="left-side">
+      <div class="filter-box">
+        <h3>Filter & Sort</h3>
+
+        <div class="filter-group">
+          <label for="searchInput">Search stores</label>
+          <input type="text" id="searchInput" placeholder="e.g. Konditori, Fashion...">
+        </div>
+
+        <div class="filter-group">
+          <label for="categoryFilter">District</label>
+          <select id="categoryFilter">
+            <option value="all">All districts</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="sortSelect">Sort by</label>
+          <select id="sortSelect">
+            <option value="name-a">Name A-Z</option>
+            <option value="name-z">Name Z-A</option>
+          </select>
+        </div>
+
+        <button id="clearBtn" type="button">Reset Filters</button>
+      </div>
+    </aside>
+
+    <section class="right-side">
+      <div class="list-top">
+        <div>
+          <h3>Directory</h3>
+          <p>Browse our hand-picked selection of local businesses.</p>
+        </div>
+        <div class="result-text">
+          <span id="visibleCount">0</span> matches
+        </div>
+      </div>
+
+      <div id="storeGrid" class="store-grid"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 JkpgCity &bull; Jönköping City Commerce</p>
+    </div>
+  </footer>
+
+  <script src="index.js"></script>
+</body>
+</html>
